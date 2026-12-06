@@ -96,6 +96,10 @@ $("frame").addEventListener("load", () => {
     const w = $("frame").contentWindow, d = w.document;
     const orig = w.open;
     w.open = function (u, t, f) { return orig.call(w, u, "_self", f); };
+    // Load lazy images right away instead of waiting for scroll.
+    const eager = () => d.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = "eager"; });
+    eager();
+    new w.MutationObserver(eager).observe(d.documentElement, { childList: true, subtree: true });
     d.addEventListener("click", (e) => {
       const a = e.target.closest && e.target.closest("a[target]");
       if (a && /^_(blank|new)$/i.test(a.target)) a.target = "_self";

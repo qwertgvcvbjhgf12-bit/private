@@ -70,7 +70,7 @@ async function setup() {
   await navigator.serviceWorker.register("sw.js", { scope });
   await navigator.serviceWorker.ready;
   const conn = new BareMuxConnection(new URL("baremux/worker.js", location).href);
-  await conn.setTransport(new URL("epoxy/index.mjs", location).href, [{ wisp }]);
+  await conn.setTransport(new URL("epoxy/adapter.mjs?v=3", location).href, [{ wisp }]);
   return wisp;
 }
 ready = setup().then((w) => status("Ready. Backend: " + w), (e) => { status("Error: " + e.message); throw e; });

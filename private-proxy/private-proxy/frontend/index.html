@@ -86,7 +86,7 @@ function toUrl(input) {
   input = input.trim();
   try { const u = new URL(input); if (/^https?:$/.test(u.protocol)) return u.href; } catch {}
   if (/^[^\s/]+\.[a-z]{2,}(\/\S*)?$/i.test(input)) return "https://" + input;
-  return "https://duckduckgo.com/?q=" + encodeURIComponent(input);
+  return "https://www.bing.com/search?q=" + encodeURIComponent(input);
 }
 
 $("f").addEventListener("submit", async (e) => {

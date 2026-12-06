@@ -86,8 +86,22 @@ function toUrl(input) {
   input = input.trim();
   try { const u = new URL(input); if (/^https?:$/.test(u.protocol)) return u.href; } catch {}
   if (/^[^\s/]+\.[a-z]{2,}(\/\S*)?$/i.test(input)) return "https://" + input;
-  return "https://www.bing.com/search?q=" + encodeURIComponent(input);
+  return "https://duckduckgo.com/?q=" + encodeURIComponent(input);
 }
+
+// Keep "open in new tab" links and window.open() inside the frame: a new tab
+// has no proxy connection of its own and would stay blank.
+$("frame").addEventListener("load", () => {
+  try {
+    const w = $("frame").contentWindow, d = w.document;
+    const orig = w.open;
+    w.open = function (u, t, f) { return orig.call(w, u, "_self", f); };
+    d.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a[target]");
+      if (a && /^_(blank|new)$/i.test(a.target)) a.target = "_self";
+    }, true);
+  } catch {}
+});
 
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();

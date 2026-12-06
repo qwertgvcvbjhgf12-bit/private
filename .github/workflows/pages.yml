@@ -16,6 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/upload-pages-artifact@v3
-        with: { path: frontend }
+        with: { path: private-proxy/private-proxy/frontend }
       - id: d
         uses: actions/deploy-pages@v4
